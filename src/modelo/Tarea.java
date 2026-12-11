@@ -73,6 +73,8 @@ public class Tarea {
     }
 
     @Override
+
+    // convierte la tarea en un string
     public String toString() {
         String resp = (responsable != null) ? responsable.getNombre() : "Sin asignar";
         return "[" + idTarea + "] " + titulo + " (" + horasEstimadas + "h) - " + estado + " | Resp: " + resp;

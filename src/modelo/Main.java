@@ -5,6 +5,8 @@ import modelo.ProjectManager;
 import modelo.ProyectoSoftware;
 import modelo.Tarea;
 
+//esto es la clase ejecutable de prueba
+
 public class Main {
     public static void main(String[] args) {
         ProjectManager pm1 = new ProjectManager("PM-01", "Laura Gomez", 50.0, true, 120.0);
@@ -19,6 +21,8 @@ public class Main {
 
         proyectoA.asignarEmpleado(junior1);
         proyectoB.asignarEmpleado(junior1);
+
+    //enum estado tarea nombreenum.nombrevalor
 
         Tarea t1 = new Tarea("T-01", "Diseno base de datos", 10, EstadoTarea.FINALIZADA, senior1);
         Tarea t2 = new Tarea("T-02", "Pantalla de login", 8, EstadoTarea.EN_PROCESO, junior1);

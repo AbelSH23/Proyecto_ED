@@ -20,6 +20,7 @@ public abstract class Empleado {
         return horas * tarifaHora;
     }
 
+    //define esta función para padre y obliga a los hijos implemntar esta función (obligatoriamente sino da error)
     public abstract void mostrarFicha();
 
     public abstract boolean puedeAsignarseAProyecto(int proyectosActuales);
@@ -55,9 +56,10 @@ public abstract class Empleado {
     public void setDisponible(boolean disponible) {
         this.disponible = disponible;
     }
-
+    // cuando el empleado lo commbierta a string me devolvera los datos string que yo asigne
     @Override
     public String toString() {
+        //getSimpleName() me da el nombre de la clase si es clase hijo me devuleve ese dato no el del padre
         return nombre + " (" + idEmpleado + ") - " + getClass().getSimpleName();
     }
 }

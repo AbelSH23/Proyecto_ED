@@ -18,6 +18,8 @@ public class ProyectoSoftware {
         this.tareas = new ArrayList<>();
         if (projectManager != null) {
             this.equipo.add(projectManager);
+
+            //en esta parte si projectManjer no tiene asignado este proyecto en su listado, le añade este proyecto al proyectManajer
             if (!projectManager.getListaProyectosLiderados().contains(this)) {
                 projectManager.getListaProyectosLiderados().add(this);
             }
@@ -33,8 +35,11 @@ public class ProyectoSoftware {
             System.out.println("AVISO: " + empleado.getNombre() + " ya forma parte del proyecto " + nombre);
             return false;
         }
-
+        //instanceof revisa si una clase que extiende una clase padre es una clase hija especifica
+        //si delante pongo el nombre de una variable "junir" empleado pasa a ser de tipo "desarroplladorjunior" (cast)
+        // este if/else if sirve para que en caso de que el junior, senior y manaller no tengan asignaodos este proyecto los asigne
         if (empleado instanceof DesarrolladorJunior junior) {
+
             if (!junior.puedeAsignarseAProyecto(0)) {
                 System.out.println("BLOQUEADO: El desarrollador junior " + junior.getNombre()
                         + " ya esta asignado al proyecto activo '"
@@ -52,7 +57,7 @@ public class ProyectoSoftware {
                 pm.getListaProyectosLiderados().add(this);
             }
         }
-
+    //añado el empleado a mi lista
         equipo.add(empleado);
         System.out.println("OK: " + empleado.getNombre() + " asignado al proyecto " + nombre);
         return true;
@@ -78,6 +83,7 @@ public class ProyectoSoftware {
         }
         int finalizadas = 0;
         for (Tarea t : tareas) {
+
             if (t.getEstado() == EstadoTarea.FINALIZADA) {
                 finalizadas++;
             }
@@ -97,6 +103,7 @@ public class ProyectoSoftware {
         for (Tarea t : tareas) {
             System.out.println("  - " + t);
         }
+        //(investigado con la IA)printf imprime texto formateado en consola usando una cadena de formato y una lista variable de argumentos
         System.out.printf("Avance: %.1f%% | Coste estimado tareas: %.2f EUR%n",
                 calcularPorcentajeAvance(), calcularCosteTotal());
         System.out.println("==========================================");

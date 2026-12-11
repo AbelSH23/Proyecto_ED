@@ -11,6 +11,8 @@ public class ProjectManager extends Empleado {
                           double plusGestion) {
         super(idEmpleado, nombre, tarifaHora, disponible);
         this.plusGestion = plusGestion;
+
+        //no hace falta definir tipo <> porque el new coge la clase del listado del que sale
         this.listaProyectosLiderados = new ArrayList<>();
     }
 
